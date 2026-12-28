@@ -8,7 +8,7 @@
 
 Built for the **Sarvam Year-End Hackathon**, *Learn a New Skill* track.
 
-> **Status:** Hindi is fully playable. The game is designed to grow into other Indian languages, and [the plan is below](#more-languages).
+> **Status:** Hindi is written into the game. Nine more Indian languages can be chosen and are written live by Sarvam: [see how](#ten-languages).
 
 ## Why we're making this
 
@@ -82,34 +82,49 @@ You speak  →  Saaras     turns your voice into text
 
 We don't tell Saaras which line to expect, because hinting would make the score unfair.
 
-## More languages
+## Ten languages
 
-Hindi comes first. The city, art, driving, clock and games don't depend on a language, so a new one mostly means new words and voices.
+Press **L** (or pick one on the start screen) and the whole city changes language: Nani, the shopkeepers, the police, the taxi passengers, the map, the games and the lock-up puzzles. Each language keeps its own story, words and money, so you can learn two side by side.
 
-These are the languages we want to add. Sarvam's documentation lists speech, voice and translation support for all of them:
+| Language | Code | How it gets its words |
+| --- | --- | --- |
+| Hindi | `hi-IN` | Written into the game |
+| Bengali, Tamil, Telugu, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia | `bn` `ta` `te` `mr` `gu` `kn` `ml` `pa` `od` | Written by Sarvam, from the Hindi script |
 
-| Language | Code | Status |
-|---|---|---|
-| Hindi | `hi-IN` | **Playable now** |
-| Tamil | `ta-IN` | Planned |
-| Telugu | `te-IN` | Planned |
-| Bengali | `bn-IN` | Planned |
-| Marathi | `mr-IN` | Planned |
-| Kannada | `kn-IN` | Planned |
-| Malayalam | `ml-IN` | Planned |
-| Gujarati | `gu-IN` | Planned |
-| Punjabi | `pa-IN` | Planned |
-| Odia | `od-IN` | Planned |
+![Nani speaking Tamil](docs/tamil.png)
 
-The bigger idea is that each language gets **its own district or city, not just translated text**: a Chennai beach that speaks Tamil, a Kolkata tram line that speaks Bengali, with local food, humour and manners.
+**How it works**
 
-### Adding a language
+1. **Sarvam 105B** rewrites each line the way people really speak, and splits it into words with a pronunciation and a meaning for every tile.
+2. The server checks the answer: right script, every word present, tiles that add up to the sentence. If it fails, **Mayura** translates that line instead.
+3. **Bulbul** speaks it. Every character keeps the same voice in every language.
+4. **Saaras** listens in that language, and the score works in every script, including numbers said as digits.
+5. The browser keeps every line, so each one is only asked for once.
 
-1. **Words and stories** in `src/data`: characters, daily errands, places, street talk. Written or checked by a native speaker, never only machine-translated.
-2. **The language code** in `src/server/sarvam.ts`, and the prompts and reply format in the same file, which currently ask for Hindi in Devanagari.
-3. **A voice for each character** in `src/server/people.ts`.
-4. **Spelling rules** in `src/lib/score.ts`, so different spellings of the same word still count. It handles Devanagari and Latin letters today.
-5. **A font** for the script in `public/fonts`.
+Hindi works without a key, by typing. The other languages need Sarvam to be connected, or a prepared language pack.
+
+### Preparing a language in advance
+
+With the game running (`npm run dev`), this writes a whole language to `public/packs/`, so players never wait and the credits are only spent once:
+
+```bash
+npm run languages -- ta bn     # Tamil and Bengali
+npm run languages              # all nine
+```
+
+The packs are plain files. **Have a native speaker read them, fix what sounds odd, and commit them.**
+
+### Checking the real service
+
+```bash
+npm run check:sarvam           # or: npm run check:sarvam -- ta
+```
+
+For each language this asks for a lesson, has Bulbul say it, lets Saaras listen to that voice, scores the result the way the game does, and gets a reply from Nani.
+
+> The nine generated languages, and the Hindi itself, still need checking by native speakers.
+
+The bigger idea is that each language gets **its own district, not just its own words**: a Chennai beach that speaks Tamil, a Kolkata tram line that speaks Bengali, with local food, humour and manners.
 
 ## Run it
 
@@ -156,6 +171,8 @@ tests              scoring, a full year of generated days, and puzzles
 |---|---|
 | `npm test` | Checks scoring, every line in 366 generated days, and the puzzles |
 | `npm run typecheck` | Checks types |
+| `npm run check:sarvam` | Tests the real Sarvam service in every language |
+| `npm run languages` | Prepares languages in advance |
 | `npm run build` | Makes the production build |
 | `npm run preview` | Packs the game into one HTML file |
 
@@ -171,7 +188,7 @@ tests              scoring, a full year of generated days, and puzzles
 ## What's next
 
 - A native speaker's review of every Hindi line
-- A second language, with its own district
+- A district for each language, with its own streets, food and humour
 - Longer stories, and more people to meet
 
 Fonts: Baloo 2 and Jersey 15, both under the SIL Open Font License (see `public/fonts`).
