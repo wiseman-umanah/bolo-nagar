@@ -1,0 +1,17 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { scoreSpeech } from "../src/lib/score";
+const w = (s: string) => s.split(" ").map((p) => { const [hi, roman] = p.split("|"); return { hi, roman }; });
+const ate = w("हाँ|haan नानी|Naani पेट|pet भरके|bharke खाया|khaaya");
+const call = w("माफ़|maaf कीजिए|keejiye नानी|Naani अब|ab रोज़|roz फ़ोन|phone करूँगा|karoonga");
+test("perfect line", () => assert.equal(scoreSpeech(ate, "हाँ नानी, पेट भरके खाया।").score, 100));
+test("split words and spelling variants still count", () => assert.equal(scoreSpeech(ate, "हां नानी पेट भर के खाया").score, 100));
+test("missing nukta still counts", () => assert.equal(scoreSpeech(call, "माफ कीजिए नानी अब रोज फोन करूंगा").score, 100));
+test("casual Latin typing counts", () => assert.equal(scoreSpeech(call, "maaf kijiye nani ab roz phone karunga").score, 100));
+test("a missing word is marked in the right place", () => assert.deepEqual(scoreSpeech(ate, "हाँ पेट भरके खाया").marks, ["hit", "miss", "hit", "hit", "hit"]));
+test("wrong sentence scores low", () => assert.ok(scoreSpeech(ate, "मौसम बहुत अच्छा है").score <= 20));
+test("silence scores zero", () => assert.equal(scoreSpeech(ate, "").score, 0));
+const two = w("दो|do किलो|kilo आलू|aaloo");
+test("digits count as spoken numbers", () => { assert.equal(scoreSpeech(two, "2 किलो आलू").score, 100); assert.equal(scoreSpeech(two, "२ किलो आलू").score, 100); });
+test("mixed scripts count", () => assert.equal(scoreSpeech(call, "माफ कीजिए नानी अब रोज phone करूंगा").score, 100));
+test("a different short word is not close enough", () => assert.equal(scoreSpeech(w("खाना|khaana"), "नमस्ते नानी आप कैसी हैं").score, 0));
