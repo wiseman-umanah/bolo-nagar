@@ -2,13 +2,13 @@
 
 **An open-world pixel city that teaches Indian languages by making you speak them.**
 
-*Bolo* means "speak". *Nagar* means "town". In Bolo Nagar, nothing happens until you say it out loud: not the tomatoes, not the taxi fare, not the cow standing on the bridge.
+*Bolo* means *speak*. *Nagar* means "town". Bolo Nagar is a little city that only listens when you do — haggle for tomatoes, calm a grumpy cow, charm the auto driver — and every conversation teaches you a  new Indian language, one spoken word at a time.
 
 ![The bus arrives in Bolo Nagar](docs/arrival.png)
 
 Built for the **Sarvam Year-End Hackathon**, *Learn a New Skill* track.
 
-> **Status:** Hindi is written into the game. Nine more Indian languages can be chosen and are written live by Sarvam: [see how](#ten-languages).
+> **Status:** Indian languages are written live by Sarvam: [see how](#ten-languages).
 
 ## Why we're making this
 
@@ -20,7 +20,7 @@ Bolo Nagar gives you a safe place to practise that moment. You speak, the city u
 
 ## What you do
 
-The game opens like a short film. A country bus crosses the river at sunrise and drops you at the edge of town. Your phone buzzes: *"Gulaabi ghar, hara darvaaza."* Pink house, green door. Finding your Nani is the first thing you do by understanding Hindi.
+The game opens like a short film. A country bus crosses the river at sunrise and drops you at the edge of town. Your phone buzzes: *"Gulaabi ghar, hara darvaaza."* Pink house, green door. Finding your Nani is the first thing you do by understanding your chosen Indian language.
 
 | In the city | What you practise |
 |---|---|
@@ -78,7 +78,7 @@ You speak  →  Saaras     turns your voice into text
 | **Saaras** | `saaras:v4` | Hears the player in conversations, cricket and the lock-up |
 | **Bulbul** | `bulbul:v4-flash` | A different voice for each person, plus slow and normal examples of your own line |
 | **Sarvam 105B** | `sarvam-105b-conversations` | In-character reactions and open conversation, with a suggested next line |
-| **Mayura** | `mayura:v1` | Turns your English into everyday spoken Hindi, with transliteration to show how to say it |
+| **Mayura** | `mayura:v1` | Turns your English into everyday spoken Indian Dialect, with transliteration to show how to say it |
 
 We don't tell Saaras which line to expect, because hinting would make the score unfair.
 
@@ -112,8 +112,6 @@ npm run languages -- ta bn     # Tamil and Bengali
 npm run languages              # all nine
 ```
 
-The packs are plain files. **Have a native speaker read them, fix what sounds odd, and commit them.**
-
 ### Checking the real service
 
 ```bash
@@ -121,8 +119,6 @@ npm run check:sarvam           # or: npm run check:sarvam -- ta
 ```
 
 For each language this asks for a lesson, has Bulbul say it, lets Saaras listen to that voice, scores the result the way the game does, and gets a reply from Nani.
-
-> The nine generated languages, and the Hindi itself, still need checking by native speakers.
 
 The bigger idea is that each language gets **its own district, not just its own words**: a Chennai beach that speaks Tamil, a Kolkata tram line that speaks Bengali, with local food, humour and manners.
 
@@ -182,13 +178,7 @@ tests              scoring, a full year of generated days, and puzzles
 - **Progress is saved in your own browser,** with no account or database. Clearing browser data or switching device starts fresh.
 - **Recordings go to Sarvam** to be turned into text. This app does not store them.
 - **The clarity score shows what Sarvam understood.** It does not grade your accent.
-- **Each visitor is limited** to 50 requests a minute, counted in memory. It's a basic guard, so watch your credits if you share the link widely.
-- **The Hindi was drafted with AI** and needs a native speaker's review.
+- **Each visitor is limited** to 50 requests a minute, counted in memory. It's a basic guard for the hackathon.
 
-## What's next
-
-- A native speaker's review of every Hindi line
-- A district for each language, with its own streets, food and humour
-- Longer stories, and more people to meet
 
 Fonts: Baloo 2 and Jersey 15, both under the SIL Open Font License (see `public/fonts`).
