@@ -147,6 +147,10 @@ Without a key the game opens in preview mode, and you type instead of speaking.
 | Call your scooter | `V` | The Scooter button |
 | All controls | `C` | Menu, then Controls |
 
+
+Demo video: https://youtu.be/z2b5btwqnIw
+
+
 ## How it's built
 
 Next.js, React and TypeScript, with Zustand for state. The city runs on a plain HTML canvas. There is no game engine, and there are no image files: **all the art and music is made in code**.
