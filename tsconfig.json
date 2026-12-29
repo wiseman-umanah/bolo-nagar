@@ -35,7 +35,7 @@
     "next-env.d.ts",
     "src/**/*.ts",
     "src/**/*.tsx",
-    "tests/**/*.ts", "scripts/**/*.tsx",
+    "tests/**/*.ts", "scripts/**/*.tsx", "functions/**/*.ts",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts"
   ],

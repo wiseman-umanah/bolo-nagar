@@ -1,4 +1,4 @@
-/* Tests the real Sarvam service in every language. Start the game first (npm run dev), then: npm run check:sarvam
+/* Tests the real Sarvam service in every language. Start the game first (npm run dev, or wrangler pages dev out for the API), then: npm run check:sarvam
    For each language it asks for a lesson, has Bulbul speak it, lets Saaras listen to that voice, and scores the result the way the game does. */
 import { LANGUAGES } from "../src/data/languages";
 import { scoreSpeech } from "../src/lib/score";

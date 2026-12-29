@@ -1,8 +1,8 @@
-import "server-only";
+import { envVar } from "./runtime";
 
 // One Bulbul voice for everyone in town. "m" and "f" read the player's own line aloud.
 export const VOICES: Record<string, string> = {
-  nani: process.env.NANI_VOICE || "roopa_hi_companion",
+  nani: "roopa_hi_companion",
   kamla: "roopa_hi_market",
   verma: "manan_hi_conversational",
   raju: "rahul_hi_conversational",
@@ -21,6 +21,11 @@ export const VOICES: Record<string, string> = {
   f: "kavya_hi_conversational",
 };
 export const isVoice = (id: unknown): id is string => typeof id === "string" && Object.hasOwn(VOICES, id);
+/** The Bulbul speaker for a voice id. NANI_VOICE can swap out Nani's voice. */
+export const voiceFor = (id: unknown): string => {
+  const v = isVoice(id) ? VOICES[id] : VOICES.nani;
+  return v === VOICES.nani && envVar("NANI_VOICE") ? envVar("NANI_VOICE")! : v;
+};
 
 /** Who each character is, for the language model. */
 export const PEOPLE: Record<string, string> = {

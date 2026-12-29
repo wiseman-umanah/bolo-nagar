@@ -1,10 +1,10 @@
-import { languageOf } from "@/data/languages";
-import { BadInput, cleanText, endpoint } from "@/server/endpoint";
-import { isPerson } from "@/server/people";
-import { chat, speak } from "@/server/sarvam";
+import { languageOf } from "../../src/data/languages";
+import { BadInput, cleanText, endpoint } from "../../src/server/endpoint";
+import { isPerson } from "../../src/server/people";
+import { chat, speak } from "../../src/server/sarvam";
 
 const TIMES = ["morning", "afternoon", "evening", "night"];
-export const POST = endpoint(async (body) => {
+export const onRequestPost = endpoint(async (body) => {
   const lang = languageOf(body.lang);
   if (!isPerson(body.who)) throw new BadInput("Nobody by that name lives here.");
   const past = (Array.isArray(body.past) ? body.past : []).slice(-6).flatMap((p) => ((p?.role === "user" || p?.role === "assistant") && typeof p.text === "string" && p.text ? [{ role: p.role as "user" | "assistant", content: p.text.slice(0, 300) as string }] : []));

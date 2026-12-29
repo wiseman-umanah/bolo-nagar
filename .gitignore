@@ -1,8 +1,10 @@
 node_modules
 .env
 .env.local
+.dev.vars
 .vercel
 .next
+out
 next-env.d.ts
 *.tsbuildinfo
 preview.html

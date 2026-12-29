@@ -1,5 +1,5 @@
 /* Prepares whole languages in advance, so players don't wait and no credits are spent on them again.
-   Start the game with your key (npm run dev), then: npm run languages -- ta bn        (or leave the list out for all of them)
+   Start the game with your key (npm run dev, or wrangler pages dev out for the API), then: npm run languages -- ta bn        (or leave the list out for all of them)
    It writes public/packs/ta.json and so on. Have a native speaker read them, fix anything odd, and commit them. */
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { newDay, firstDay } from "../src/data/days";

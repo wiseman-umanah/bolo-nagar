@@ -1,5 +1,5 @@
-import "server-only";
 import { isConfigured } from "./sarvam";
+import { configureEnv, type Env } from "./runtime";
 
 /* Shared wrapper: checks each request, limits abuse, and turns errors into clear messages. */
 const LIMIT = 50; // requests per minute, per visitor, per server instance
@@ -15,8 +15,12 @@ export function cleanText(value: unknown, max: number, label: string): string {
 }
 const fail = (status: number, error: string) => Response.json({ error }, { status });
 
+/** Pages Functions call this with their context; it reads the request and stores env for the Sarvam module. */
+export interface PagesContext { request: Request; env?: Env }
 export function endpoint(handler: (body: Record<string, unknown>) => Promise<unknown>, maxBytes = 20_000) {
-  return async (req: Request) => {
+  return async (ctx: PagesContext) => {
+    configureEnv(ctx.env);
+    const req = ctx.request;
     if (fromAnotherSite(req)) return fail(403, "Not allowed.");
     if (!isConfigured()) return fail(503, "Sarvam isn't connected.");
     if (tooMany((req.headers.get("x-forwarded-for") ?? "local").split(",")[0])) return fail(429, "Everyone needs a breather. Try again in a minute.");

@@ -105,7 +105,7 @@ Hindi works without a key, by typing. The other languages need Sarvam to be conn
 
 ### Preparing a language in advance
 
-With the game running (`npm run dev`), this writes a whole language to `public/packs/`, so players never wait and the credits are only spent once:
+With the game running (see below), this writes a whole language to `public/packs/`, so players never wait and the credits are only spent once. `SITE` can point at your local server or the live site:
 
 ```bash
 npm run languages -- ta bn     # Tamil and Bengali
@@ -134,7 +134,15 @@ npm run dev             # open http://localhost:3000
 
 Without a key the game opens in preview mode, and you type instead of speaking.
 
-**Put it online:** import the repository in Vercel, add `SARVAM_API_KEY` under Environment Variables, and deploy. The microphone only works on `https://` or `localhost`.
+The `/api/*` endpoints are Cloudflare Pages Functions in `functions/`, not Next.js routes, so `next dev` serves the game without them. To try the real voice locally, build once and serve everything through Pages' local emulator:
+
+```bash
+cp .env .dev.vars       # Pages Functions read secrets from .dev.vars
+npm run build
+npx wrangler pages dev out   # open http://localhost:8788
+```
+
+**Put it online:** import the repository in Cloudflare Pages. Build command `npm run build`, output directory `out`. Add `SARVAM_API_KEY` (and optionally `NANI_VOICE`, `SARVAM_BASE_URL`) under Settings → Environment variables. The microphone only works on `https://` or `localhost`.
 
 ### Controls
 
@@ -156,7 +164,8 @@ Demo video: https://youtu.be/z2b5btwqnIw
 Next.js, React and TypeScript, with Zustand for state. The city runs on a plain HTML canvas. There is no game engine, and there are no image files: **all the art and music is made in code**.
 
 ```
-src/app            pages, styles and API routes
+src/app            pages, styles and fonts
+functions/api      the Sarvam endpoints, as Cloudflare Pages Functions
 src/components     hud/ talk/ dialogs/ cinema/ arcade/ jail/
 src/data           characters, daily errands, places, puzzles, shop
 src/game/art       every picture, drawn pixel by pixel

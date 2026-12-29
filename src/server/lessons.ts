@@ -1,5 +1,4 @@
-import "server-only";
-import type { Language } from "@/data/languages";
+import type { Language } from "../data/languages";
 import { PEOPLE } from "./people";
 import { object, think, translate } from "./sarvam";
 
